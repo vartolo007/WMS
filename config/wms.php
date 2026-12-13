@@ -66,6 +66,12 @@ return [
     ],
 
     /*
+    | Proxies whose X-Forwarded-* headers are trusted, for HTTPS behind a load balancer or Cloudflare:
+    | "*" for any proxy, or a comma-separated list of their IPs. Empty (default) trusts none.
+    */
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    /*
     | Platform owner (super admin) created by SuperAdminSeeder.
     */
     'admin' => [

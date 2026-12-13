@@ -11,6 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // HTTPS behind the host's proxy: which proxies to trust comes from TRUSTED_PROXIES (config/wms.php).
+        $middleware->replace(\Illuminate\Http\Middleware\TrustProxies::class, \App\Http\Middleware\TrustConfiguredProxies::class);
+
         $middleware->alias([
             'subscription' => \App\Http\Middleware\EnsureSubscriptionActive::class,
             'role' => \App\Http\Middleware\EnsureRole::class,

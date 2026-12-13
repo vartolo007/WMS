@@ -60,7 +60,9 @@ php artisan storage:link
 php artisan config:cache && php artisan route:cache && php artisan view:cache
 ```
 
-- في `.env`: `APP_ENV=production` و`APP_DEBUG=false` و`APP_URL` بعنوان الموقع (HTTPS، وهو شرط لكاميرا الباركود)، وبيانات `DB_*` و`MAIL_*`، و`ADMIN_EMAIL` و`ADMIN_PASSWORD` لمدير المنصة.
+- في `.env`: `APP_ENV=production` و`APP_DEBUG=false` و`LOG_LEVEL=error` و`APP_URL` بعنوان الموقع (HTTPS، وهو شرط لكاميرا الباركود)، و`SESSION_SECURE_COOKIE=true`، وبيانات `DB_*` و`MAIL_*`، و`ADMIN_EMAIL` و`ADMIN_PASSWORD` لمدير المنصة.
+- إذا الاستضافة بتستقبل HTTPS قبل التطبيق (موازن حمل أو Cloudflare): `TRUSTED_PROXIES=*` (أو عناوين IP للبروكسي)، وإلا بتطلع الروابط بـ `http://`.
+- صفحات الأخطاء (403، 404، 419، 429، 500، 503) عربية، وبتشتغل حتى لو كانت قاعدة البيانات واقفة.
 - شغّل المجدول كل دقيقة (قسم «المهام المجدولة» أدناه)، وإلا ما بتنعمل النسخ الاحتياطية ولا تنبيهات البريد.
 - مجلدا `storage` و`bootstrap/cache` لازم يكونوا قابلين للكتابة من خادم الويب.
 - بعد أي تعديل على `.env` أعد `php artisan config:cache`.
