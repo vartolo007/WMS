@@ -9,7 +9,11 @@
             بياناتك كلها محفوظة — الحركات والمواد والتقارير — وبترجع فوراً بعد التفعيل.
         </p>
 
-        @if ($isOwner)
+        @if ($isOwner && $support === [])
+            <div class="rounded-xl bg-canvas px-5 py-[18px] text-[15px] leading-7">
+                <b>تواصل مع إدارة المنصة</b> لتفعيل الاشتراك.
+            </div>
+        @elseif ($isOwner)
             <div class="flex flex-col gap-2.5 rounded-xl bg-canvas px-5 py-[18px]">
                 <b class="text-[15px]">للتفعيل تواصل معنا</b>
 

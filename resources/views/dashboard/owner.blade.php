@@ -87,7 +87,9 @@
                             <div class="h-1.5 overflow-hidden rounded-full bg-line-soft">
                                 <div class="h-full rounded-full bg-amber-600" style="width: {{ $subscription['expired'] ? 100 : $subscription['usedPercent'] }}%"></div>
                             </div>
-                            <div class="text-[13px] leading-7 text-muted">للتفعيل تواصل معنا: <span dir="ltr" class="inline-block" style="unicode-bidi: isolate">{{ config('wms.support.phone') }}</span></div>
+                            @if (filled(config('wms.support.phone')))
+                                <div class="text-[13px] leading-7 text-muted">للتفعيل تواصل معنا: <span dir="ltr" class="inline-block" style="unicode-bidi: isolate">{{ config('wms.support.phone') }}</span></div>
+                            @endif
                         @else
                             <div class="text-[15px] leading-7 text-muted">اشتراك شركتك فعّال.</div>
                         @endif

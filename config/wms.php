@@ -56,13 +56,13 @@ return [
     ],
 
     /*
-    | How users of a suspended company reach the platform owner (SRS FR-03, shown to company owners only).
-    | The defaults are placeholders from the design: set the real values in .env.
+    | How company owners reach the platform owner: the trial card on the dashboard and the suspended page
+    | (SRS FR-03). Set in .env, never here: the repository is public, and a value left empty is not shown.
     */
     'support' => [
-        'phone' => env('WMS_SUPPORT_PHONE', '+963 11 000 0000'),
-        'email' => env('WMS_SUPPORT_EMAIL', 'support@raff.app'),
-        'hours' => env('WMS_SUPPORT_HOURS', '9 الصبح – 5 المسا، الأحد للخميس'),
+        'phone' => env('WMS_SUPPORT_PHONE'),
+        'email' => env('WMS_SUPPORT_EMAIL'),
+        'hours' => env('WMS_SUPPORT_HOURS'),
     ],
 
     /*

@@ -158,6 +158,31 @@ test('a contact row that is not configured is not shown', function () {
         ->assertDontSee('wa.me');
 });
 
+test('with no contact configured the owner is pointed to the platform, and no fake number appears anywhere', function () {
+    config(['wms.support' => ['phone' => null, 'email' => null, 'hours' => null]]);
+
+    $this->actingAs($this->owner)->get(route('subscription.suspended'))
+        ->assertSee('تواصل مع إدارة المنصة')
+        ->assertDontSee('للتفعيل تواصل معنا')
+        ->assertDontSee('wa.me');
+
+    // the trial card on a running trial's dashboard has no "contact us" line either
+    $this->company->update(['status' => CompanyStatus::Trial, 'trial_ends_at' => today()->addDays(5)]);
+    $owner = $this->owner->fresh();
+    $this->actingAs($owner)->get('/dashboard')->assertOk()->assertDontSee('للتفعيل تواصل معنا');
+
+    config(['wms.support.phone' => '+963 11 555 1234']);
+    $this->actingAs($owner)->get('/dashboard')->assertSee('للتفعيل تواصل معنا')->assertSee('+963 11 555 1234');
+});
+
+test('the code ships no contact defaults: they come from .env only', function () {
+    $config = file_get_contents(config_path('wms.php'));
+
+    expect($config)->toContain("'phone' => env('WMS_SUPPORT_PHONE'),")
+        ->and($config)->toContain("'email' => env('WMS_SUPPORT_EMAIL'),")
+        ->and($config)->toContain("'hours' => env('WMS_SUPPORT_HOURS'),");
+});
+
 test('a warehouse user is told to contact the company owner, with no platform contact details', function () {
     config(['wms.support' => ['phone' => '+963 11 555 1234', 'email' => 'help@example.com', 'hours' => '9 – 5']]);
 

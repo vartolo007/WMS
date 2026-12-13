@@ -73,7 +73,7 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache
 |---|---|---|
 | `WMS_TRIAL_DAYS` | 14 | مدة الفترة التجريبية للشركة الجديدة |
 | `WMS_STAGNANT_DAYS` | 60 | بعدها تُعدّ المادة راكدة في لوحة التحكم |
-| `WMS_SUPPORT_PHONE` / `_EMAIL` / `_HOURS` | قيم تجريبية | وسيلة التواصل التي تظهر لصاحب الشركة الموقوفة |
+| `WMS_SUPPORT_PHONE` / `_EMAIL` / `_HOURS` | فاضية (ما بتظهر) | وسيلة التواصل اللي بتظهر لصاحب الشركة: كرت التجربة بلوحة التحكم وصفحة الاشتراك الموقوف. بتنحط بـ `.env` بس، مش بالكود |
 | `WMS_MYSQLDUMP_PATH` | `mysqldump` | مسار `mysqldump`؛ على XAMPP لازم يتحدد: `C:/xampp/mysql/bin/mysqldump.exe` (لأنه مش بالـ PATH) |
 | `WMS_BACKUP_KEEP_DAYS` | 14 | عمر النسخ الاحتياطية قبل حذفها (الأحدث تبقى دائمًا) |
 | `WMS_BACKUP_PATH` | `storage/app/backups` | مكان النسخ (خارج `public`) |
