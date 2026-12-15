@@ -1,0 +1,59 @@
+WMS — Multi-tenant Warehouse Management Platform
+Copyright (c) 2026 Abd Al-Rahman Al-Azhari (github.com/vartolo007). All rights reserved.
+
+SOURCE-AVAILABLE LICENSE — VIEW AND EVALUATE ONLY
+
+This repository is published so that its code can be read and evaluated. It is not open source.
+
+1. What you may do
+   a. Read the source code on GitHub, and fork it on GitHub as GitHub's Terms of Service allow.
+   b. Download it and run it on your own computer, only to evaluate or review it. This includes the
+      academic evaluation of this project by its supervisor and reviewers.
+
+2. What you may not do without the author's prior written permission
+   a. Use the software, or any part of it, in production or for any real business.
+   b. Offer it, or anything built from it, as a hosted service (SaaS) or to customers in any form.
+   c. Sell, sublicense, rent or distribute the software or any part of it, modified or not.
+   d. Make derivative works from it, or copy substantial parts of its code, design or documentation
+      into another product.
+   e. Remove or change this notice, the copyright lines, or the author's name anywhere in the code
+      or in the running platform.
+
+3. Permission
+   Any use beyond section 1 needs a written permission or a commercial license from the author.
+   Contact: github.com/vartolo007
+
+4. No warranty
+   The software is provided "as is", without any warranty. The author is not liable for any claim,
+   damage or loss arising from it.
+
+────────────────────────────────────────────────────────────────────────────
+
+منصة WMS لإدارة المستودعات
+حقوق النشر © 2026 عبد الرحمن الأزهري (github.com/vartolo007). جميع الحقوق محفوظة.
+
+رخصة اطّلاع فقط — للعرض والتقييم
+
+نُشر هذا المستودع ليُقرأ الكود ويُقيَّم. وهو ليس مفتوح المصدر.
+
+١. المسموح
+   أ. قراءة الكود على GitHub، ونسخه (fork) داخل GitHub بالقدر الذي تسمح به شروط GitHub.
+   ب. تنزيله وتشغيله على جهازك الشخصي للتقييم أو المراجعة فقط، ومن ذلك التقييم الأكاديمي للمشروع
+      من المشرف عليه ومراجعيه.
+
+٢. الممنوع إلا بإذن خطي مسبق من المؤلف
+   أ. استعمال البرنامج أو أي جزء منه في بيئة تشغيل حقيقية أو في أي عمل تجاري.
+   ب. تقديمه، أو أي شيء مبني عليه، كخدمة مستضافة (SaaS) أو للزبائن بأي شكل.
+   ج. بيعه أو ترخيصه للغير أو تأجيره أو توزيعه، معدّلًا أو كما هو.
+   د. إنشاء أعمال مشتقة منه، أو نقل أجزاء جوهرية من كوده أو تصميمه أو توثيقه إلى منتج آخر.
+   هـ. حذف هذا الإشعار أو تعديله، أو حذف سطور حقوق النشر أو اسم المؤلف من الكود أو من المنصة.
+
+٣. الإذن
+   أي استعمال خارج البند ١ يحتاج إذنًا خطيًا أو ترخيصًا تجاريًا من المؤلف.
+   للتواصل: github.com/vartolo007
+
+٤. إخلاء المسؤولية
+   يُقدَّم البرنامج «كما هو» دون أي ضمان، ولا يتحمّل المؤلف أي مسؤولية عن أي مطالبة أو ضرر
+   أو خسارة تنتج عنه.
+
+في حال الاختلاف بين النصين، يُعتمد النص الإنجليزي.

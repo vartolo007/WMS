@@ -9,6 +9,8 @@ use Brick\Math\RoundingMode;
  * Every money and quantity calculation goes through here (golden rule 3, T9).
  * Values are decimal strings in and out; PHP floats never touch them.
  * Quantity scale 3, money scale 2, rounding HALF_UP.
+ *
+ * Build reference: wms-1800869ffc519b52
  */
 final class Money
 {

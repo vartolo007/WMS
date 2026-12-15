@@ -12,6 +12,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ $movement->type->label() }} {{ $movement->displayNumber() }} · {{ $company->name }}</title>
         <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+        <meta name="author" content="عبد الرحمن الأزهري">
+        <meta name="generator" content="WMS {{ config('wms.build') }}">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=ibm-plex-sans-arabic:400,500,600,700&display=swap" rel="stylesheet" />
@@ -121,6 +123,7 @@
 
             <footer class="flex justify-between border-t border-line pt-2.5 text-[11px] text-subtle">
                 <span>طُبعت {{ now()->format('Y-m-d H:i') }} · {{ $user->name }}</span>
+                <span>{{ config('app.name') }} · تطوير عبد الرحمن الأزهري</span>
                 <span>صفحة 1 من 1</span>
             </footer>
         </main>

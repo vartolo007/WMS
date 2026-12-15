@@ -1,3 +1,4 @@
+/*! WMS wms-1800869ffc519b52 · (c) Abd Al-Rahman Al-Azhari */
 import './bootstrap';
 
 import Alpine from 'alpinejs';

@@ -3,6 +3,11 @@
 return [
 
     /*
+    | Build reference of this code base, printed in every page's <meta name="generator">.
+    */
+    'build' => 'wms-1800869ffc519b52',
+
+    /*
     | Trial period length in days for newly registered companies (SRS FR-01, Q4).
     */
     'trial_days' => (int) (env('WMS_TRIAL_DAYS') ?: 14),

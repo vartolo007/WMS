@@ -16,6 +16,8 @@
 
         <title>@yield('title') · {{ $platform }}</title>
         <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+        <meta name="author" content="عبد الرحمن الأزهري">
+        <meta name="generator" content="WMS {{ config('wms.build') }}">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=ibm-plex-sans-arabic:400,500,600,700&display=swap" rel="stylesheet" />

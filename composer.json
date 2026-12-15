@@ -4,7 +4,7 @@
     "type": "project",
     "description": "Multi-tenant warehouse management SaaS (purchases, sales, returns, transfers, stock reports).",
     "keywords": ["laravel", "wms", "warehouse", "saas"],
-    "license": "MIT",
+    "license": "proprietary",
     "authors": [
         {
             "name": "Abd Al-Rahman Al-Azhari"
