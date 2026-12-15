@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\MovementType;
 use App\Models\Concerns\BelongsToCompany;
 use App\Models\Scopes\WarehouseScope;
+use Database\Factories\OperationFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Operation extends Model
 {
-    /** @use HasFactory<\Database\Factories\OperationFactory> */
+    /** @use HasFactory<OperationFactory> */
     use BelongsToCompany, HasFactory;
 
     protected $fillable = [

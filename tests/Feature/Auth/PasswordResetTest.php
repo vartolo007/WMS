@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Company;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\Facades\Notification;
@@ -62,7 +63,7 @@ test('password can be reset with valid token', function () {
 test('the reset e-mail is Arabic, right to left, in the company colour, with a working link', function () {
     Notification::fake();
 
-    $company = \App\Models\Company::factory()->create(['primary_color' => '#0F766E']);
+    $company = Company::factory()->create(['primary_color' => '#0F766E']);
     $user = User::factory()->for($company)->create(['name' => 'سامر']);
 
     $this->post('/forgot-password', ['email' => $user->email]);

@@ -79,8 +79,8 @@ test('every route is either for guests, signed in, or on a short reviewed list o
         $public[] = $route->getName() ?? $route->uri();
     }
 
-    // `/` only redirects to the dashboard, `up` is the health check, `storage.local` serves signed temporary files.
-    expect(array_values(array_diff($public, ['/', 'up', 'storage.local'])))->toBe([]);
+    // `/` only redirects to the dashboard, `up` is the health check. The private disk is not served (config/filesystems.php).
+    expect(array_values(array_diff($public, ['/', 'up'])))->toBe([]);
 });
 
 test('a suspended company cannot write data either', function () {

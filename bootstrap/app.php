@@ -1,8 +1,12 @@
 <?php
 
+use App\Http\Middleware\EnsureRole;
+use App\Http\Middleware\EnsureSubscriptionActive;
+use App\Http\Middleware\TrustConfiguredProxies;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Middleware\TrustProxies;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -12,11 +16,11 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // HTTPS behind the host's proxy: which proxies to trust comes from TRUSTED_PROXIES (config/wms.php).
-        $middleware->replace(\Illuminate\Http\Middleware\TrustProxies::class, \App\Http\Middleware\TrustConfiguredProxies::class);
+        $middleware->replace(TrustProxies::class, TrustConfiguredProxies::class);
 
         $middleware->alias([
-            'subscription' => \App\Http\Middleware\EnsureSubscriptionActive::class,
-            'role' => \App\Http\Middleware\EnsureRole::class,
+            'subscription' => EnsureSubscriptionActive::class,
+            'role' => EnsureRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

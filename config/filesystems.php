@@ -33,7 +33,9 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Never served over HTTP: it only holds CSV files waiting for import. Off also removes the
+            // storage.local and storage.local.upload routes, which nothing uses.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

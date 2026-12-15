@@ -7,6 +7,7 @@ use App\Enums\MovementType;
 use App\Models\Concerns\BelongsToCompany;
 use App\Models\Scopes\WarehouseScope;
 use App\Support\Format;
+use Database\Factories\MovementFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -19,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Movement extends Model
 {
-    /** @use HasFactory<\Database\Factories\MovementFactory> */
+    /** @use HasFactory<MovementFactory> */
     use BelongsToCompany, HasFactory;
 
     protected $fillable = [

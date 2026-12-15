@@ -4,6 +4,7 @@ use App\Models\Company;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Testing\TestResponse;
 
 /**
  * Real temporary files with real magic bytes, because the validation must look at the content, not at the name.
@@ -33,7 +34,7 @@ beforeEach(function () {
     $this->owner = User::factory()->for($this->company)->create();
 });
 
-function saveSettings(array $overrides = []): Illuminate\Testing\TestResponse
+function saveSettings(array $overrides = []): TestResponse
 {
     return test()->actingAs(test()->owner)->put('/settings', array_merge([
         'name' => test()->company->name,

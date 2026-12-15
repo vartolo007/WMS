@@ -5,13 +5,14 @@ namespace Database\Factories;
 use App\Enums\MovementType;
 use App\Models\Movement;
 use App\Models\MovementItem;
+use App\Models\Operation;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * Test-only shortcut for isolation tests. The application itself writes operations
  * only through PostingService (golden rule 1).
  *
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Operation>
+ * @extends Factory<Operation>
  */
 class OperationFactory extends Factory
 {

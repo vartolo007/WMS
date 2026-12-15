@@ -6,6 +6,9 @@ use App\Enums\CompanyStatus;
 use App\Enums\PartyType;
 use App\Enums\Role;
 use App\Models\Company;
+use App\Models\Party;
+use App\Models\Product;
+use App\Models\User;
 use App\Services\MovementService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Auth;
@@ -69,9 +72,9 @@ class DemoSeeder extends Seeder
     /**
      * A week of work in both warehouses, posted as the owner.
      *
-     * @param  array<string, \App\Models\User>  $users
-     * @param  array<string, \App\Models\Product>  $products
-     * @param  array<string, \App\Models\Party>  $parties
+     * @param  array<string, User>  $users
+     * @param  array<string, Product>  $products
+     * @param  array<string, Party>  $parties
      */
     private function movements(array $users, array $products, array $parties): void
     {

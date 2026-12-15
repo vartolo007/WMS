@@ -2,6 +2,7 @@
 
 namespace App\Enums;
 
+use App\Models\Company;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
@@ -43,7 +44,7 @@ enum CompanyFilter: string
     }
 
     /**
-     * @param  Builder<\App\Models\Company>  $query
+     * @param  Builder<Company>  $query
      */
     public function apply(Builder $query): void
     {

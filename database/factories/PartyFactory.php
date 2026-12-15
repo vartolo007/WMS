@@ -4,10 +4,11 @@ namespace Database\Factories;
 
 use App\Enums\PartyType;
 use App\Models\Company;
+use App\Models\Party;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Party>
+ * @extends Factory<Party>
  */
 class PartyFactory extends Factory
 {

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Illuminate\Database\Connection;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
@@ -273,7 +274,7 @@ class BackupService
      * A second connection with the same credentials for CREATE / DROP DATABASE, so those statements
      * never touch the transaction of the main connection.
      */
-    private function adminConnection(): \Illuminate\Database\Connection
+    private function adminConnection(): Connection
     {
         Config::set('database.connections.wms_backup_admin', [...config('database.connections.'.config('database.default')), 'database' => null]);
         DB::purge('wms_backup_admin');

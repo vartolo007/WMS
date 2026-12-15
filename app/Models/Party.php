@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\PartyType;
 use App\Models\Concerns\BelongsToCompany;
+use Database\Factories\PartyFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Party extends Model
 {
-    /** @use HasFactory<\Database\Factories\PartyFactory> */
+    /** @use HasFactory<PartyFactory> */
     use BelongsToCompany, HasFactory;
 
     protected $fillable = [

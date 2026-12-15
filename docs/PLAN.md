@@ -177,3 +177,4 @@ Screens: 7 (transfer tab), "+ نقل" on screen 5, cancel actions and dialog on 
 2026-10-29 — Delivery — audit against the SRS and a browser pass of every screen (desktop and 375px, all three roles): Arabic password-reset e-mail, guest page titles, quick-add and invoice-line polish, return search on phones; demo data with a week of movements; README deployment section
 2026-12-13 — Hosting — Arabic error pages, trusted proxies for HTTPS behind a host's proxy, production `.env` notes in the README; 470 tests pass, Pint clean
 2026-12-13 — Hosting — support contact from `.env` only (no placeholder on dashboards), daily logs, site icon, boilerplate test removed
+2026-12-15 — Security — packages updated within Laravel 12 / PHP 8.2 (0 advisories in composer and npm), private disk no longer served; 475 tests pass, Pint clean

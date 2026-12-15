@@ -6,6 +6,7 @@ use App\Enums\ReportKind;
 use App\Http\Requests\ReportFilterRequest;
 use App\Models\Party;
 use App\Models\Product;
+use App\Models\User;
 use App\Services\ReportService;
 use App\Support\ReportFilters;
 use Illuminate\Http\RedirectResponse;
@@ -81,7 +82,7 @@ class ReportController extends Controller
     }
 
     /**
-     * @param  Collection<int, \App\Models\User>  $warehouses
+     * @param  Collection<int, User>  $warehouses
      * @return array<string, mixed>
      */
     private function result(ReportKind $report, ReportFilters $filters, Collection $warehouses, ReportFilterRequest $request, ReportService $reports, bool $print): array
@@ -109,8 +110,8 @@ class ReportController extends Controller
     /**
      * The warehouses of the daily sales report: the chosen one, otherwise every active warehouse.
      *
-     * @param  Collection<int, \App\Models\User>  $warehouses
-     * @return Collection<int, \App\Models\User>
+     * @param  Collection<int, User>  $warehouses
+     * @return Collection<int, User>
      */
     private function salesWarehouses(ReportFilters $filters, Collection $warehouses): Collection
     {

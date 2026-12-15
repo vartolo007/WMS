@@ -3,6 +3,8 @@
 use App\Enums\CompanyFilter;
 use App\Models\Company;
 use App\Models\User;
+use App\Services\CompanySubscriptionService;
+use App\Support\Format;
 
 beforeEach(function () {
     $this->admin = User::factory()->superAdmin()->create();
@@ -27,7 +29,7 @@ test('the cards count each group of companies', function () {
     Company::factory()->active()->count(4)->create();
     Company::factory()->suspended()->count(5)->create();
 
-    $counts = app(App\Services\CompanySubscriptionService::class)->overview();
+    $counts = app(CompanySubscriptionService::class)->overview();
 
     expect($counts)->toBe([
         'all' => 15,
@@ -39,7 +41,7 @@ test('the cards count each group of companies', function () {
 });
 
 test('the counts are zero, not empty, when there are no companies', function () {
-    expect(app(App\Services\CompanySubscriptionService::class)->overview())
+    expect(app(CompanySubscriptionService::class)->overview())
         ->toBe(['all' => 0, 'trial' => 0, 'expired' => 0, 'active' => 0, 'suspended' => 0]);
 });
 
@@ -143,7 +145,7 @@ test('each company shows its owner, registration date and trial note', function 
         ->assertSee('باقي 20 يوم')
         ->assertSee('تنتهي اليوم')
         ->assertSee('انتهت من 12 يوم')
-        ->assertSee(App\Support\Format::date(today()));
+        ->assertSee(Format::date(today()));
 });
 
 test('a suspended company whose trial is over says the trial ended', function () {
@@ -160,8 +162,8 @@ test('the extend dialog shows the new end dates from the later of today and the 
         ->and($over->trialEndAfterExtending(7)->toDateString())->toBe(today()->addDays(7)->toDateString());
 
     $this->actingAs($this->admin)->get('/admin/companies')
-        ->assertSee(App\Support\Format::date(today()->addDays(12)))   // running: 5 + 7
-        ->assertSee(App\Support\Format::date(today()->addDays(7)))    // over: today + 7
+        ->assertSee(Format::date(today()->addDays(12)))   // running: 5 + 7
+        ->assertSee(Format::date(today()->addDays(7)))    // over: today + 7
         ->assertSee('الانتهاء الجديد');
 });
 

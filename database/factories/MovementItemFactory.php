@@ -3,11 +3,12 @@
 namespace Database\Factories;
 
 use App\Models\Movement;
+use App\Models\MovementItem;
 use App\Models\Product;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\MovementItem>
+ * @extends Factory<MovementItem>
  */
 class MovementItemFactory extends Factory
 {

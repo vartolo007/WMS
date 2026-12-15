@@ -3,6 +3,7 @@
 use App\Enums\PartyType;
 use App\Models\Company;
 use App\Models\Party;
+use App\Models\Product;
 use App\Models\User;
 
 beforeEach(function () {
@@ -41,7 +42,7 @@ test('a guest is sent to login', function () {
 
 test('products and parties share one permission rule', function () {
     $warehouse = User::factory()->warehouse()->for($this->company)->create();
-    $product = App\Models\Product::factory()->for($this->company)->create();
+    $product = Product::factory()->for($this->company)->create();
     $party = Party::factory()->for($this->company)->create();
 
     expect($warehouse->can('update', $product))->toBe($warehouse->can('update', $party))

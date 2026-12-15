@@ -9,6 +9,7 @@ use App\Enums\StockFilter;
 use App\Models\Movement;
 use App\Models\User;
 use App\Support\ReportFilters;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 
 /**
@@ -109,7 +110,7 @@ class DashboardService
     /**
      * Status, trial end and how much of the trial has gone (for the progress bar).
      *
-     * @return array{status: CompanyStatus, endsAt: ?\Carbon\CarbonInterface, daysLeft: int, expired: bool, usedPercent: int}
+     * @return array{status: CompanyStatus, endsAt: ?CarbonInterface, daysLeft: int, expired: bool, usedPercent: int}
      */
     private function subscription(User $owner): array
     {

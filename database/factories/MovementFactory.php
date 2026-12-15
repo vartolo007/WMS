@@ -5,13 +5,14 @@ namespace Database\Factories;
 use App\Enums\MovementStatus;
 use App\Enums\MovementType;
 use App\Models\Company;
+use App\Models\Movement;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * Builds a bare movement header. It does NOT post anything: stock-affecting tests go through MovementService.
  *
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Movement>
+ * @extends Factory<Movement>
  */
 class MovementFactory extends Factory
 {
