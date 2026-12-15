@@ -5,26 +5,27 @@ return [
     /*
     | Trial period length in days for newly registered companies (SRS FR-01, Q4).
     */
-    'trial_days' => (int) env('WMS_TRIAL_DAYS', 14),
+    'trial_days' => (int) (env('WMS_TRIAL_DAYS') ?: 14),
 
     /*
     | A product with stock and no sale for this many days counts as stagnant on the dashboards (SRS 3.7).
     | The stagnant report takes its own period from its filter.
     */
-    'stagnant_days' => (int) env('WMS_STAGNANT_DAYS', 60),
+    'stagnant_days' => (int) (env('WMS_STAGNANT_DAYS') ?: 60),
 
     /*
     | Daily database backup (SRS 4.8) — see BackupService and the README.
     | path: where the .sql.gz archives go (default storage/app/backups; keep it outside `public`); keep_days: archives older than this are
     | deleted (the newest always stays); mysqldump / mysql: the client binaries (on XAMPP for Windows:
     | C:\xampp\mysql\bin\mysqldump.exe); restore_database: the scratch database of the weekly restore check.
+    | Throughout this file a key written in .env with an empty value (KEY=) means "use the default", not 0 or "".
     */
     'backup' => [
         'path' => env('WMS_BACKUP_PATH'), // default: storage/app/backups
-        'keep_days' => (int) env('WMS_BACKUP_KEEP_DAYS', 14),
-        'mysqldump' => env('WMS_MYSQLDUMP_PATH', 'mysqldump'),
+        'keep_days' => (int) (env('WMS_BACKUP_KEEP_DAYS') ?: 14),
+        'mysqldump' => env('WMS_MYSQLDUMP_PATH') ?: 'mysqldump',
         'mysql' => env('WMS_MYSQL_PATH'),
-        'restore_database' => env('WMS_BACKUP_RESTORE_DATABASE', env('DB_DATABASE', 'wms').'_restore_check'),
+        'restore_database' => env('WMS_BACKUP_RESTORE_DATABASE') ?: (env('DB_DATABASE') ?: 'wms').'_restore_check',
     ],
 
     /*
